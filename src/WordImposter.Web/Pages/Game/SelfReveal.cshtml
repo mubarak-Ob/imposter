@@ -1,0 +1,33 @@
+@page "{id:guid}"
+@model WordImposter.Web.Pages.Game.SelfRevealModel
+@{
+    ViewData["Title"] = "كشف الدخيل";
+}
+
+<div class="space-y-6 text-center">
+    <h1 class="text-xl font-bold">من أنت؟</h1>
+    <p class="text-sm text-neutral-400">اختر اسمك فقط إن كنت الدخيل وتريد الكشف عن نفسك وتخمين الكلمة.</p>
+
+    @if (Model.ShowNotImposterMessage)
+    {
+        <div class="rounded-xl border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-300">
+            أنت لست الدخيل! عد إلى النقاش.
+        </div>
+    }
+
+    <div class="space-y-2">
+        @foreach (var player in Model.ActivePlayers)
+        {
+            <form method="post" asp-route-id="@Model.Session.Id">
+                <input type="hidden" name="playerId" value="@player.Id" />
+                <button type="submit" class="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-right active:scale-[0.98]">
+                    @player.Name
+                </button>
+            </form>
+        }
+    </div>
+
+    <a asp-page="/Game/Discussion" asp-route-id="@Model.Session.Id" class="block text-sm text-neutral-500">
+        رجوع للنقاش
+    </a>
+</div>

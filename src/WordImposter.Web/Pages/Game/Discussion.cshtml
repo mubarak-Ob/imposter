@@ -1,0 +1,34 @@
+@page "{id:guid}"
+@model WordImposter.Web.Pages.Game.DiscussionModel
+@{
+    ViewData["Title"] = "النقاش";
+}
+
+<div class="space-y-6">
+    <div class="text-center">
+        <p class="text-sm text-neutral-500">الجولة @Model.Session.CurrentRound</p>
+        <h1 class="text-xl font-bold">وقت النقاش</h1>
+        <p class="mt-1 text-sm text-neutral-400">كل لاعب يقول كلمة مرتبطة بالكلمة السرية دون أن يفضحها.</p>
+    </div>
+
+    <ol class="space-y-2">
+        @foreach (var player in Model.ActivePlayers)
+        {
+            <li class="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-800 text-xs">@(player.TurnOrder + 1)</span>
+                <span>@player.Name</span>
+            </li>
+        }
+    </ol>
+
+    <form method="post" asp-page-handler="StartVoting" asp-route-id="@Model.Session.Id">
+        <button type="submit" class="w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
+            بدء التصويت
+        </button>
+    </form>
+
+    <a asp-page="/Game/SelfReveal" asp-route-id="@Model.Session.Id"
+       class="block w-full rounded-2xl border border-red-900 px-6 py-4 text-center font-bold text-red-400">
+        أنا الدخيل وأريد الكشف عن نفسي
+    </a>
+</div>

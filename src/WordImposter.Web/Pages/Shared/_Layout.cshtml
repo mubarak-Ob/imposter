@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>@ViewData["Title"] - الدخيل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+    <div class="mx-auto flex min-h-screen max-w-md flex-col px-4 py-6">
+        <header class="mb-6 flex items-center justify-between">
+            <a class="text-2xl font-extrabold tracking-tight" asp-area="" asp-page="/Index">الدخيل</a>
+        </header>
+
+        <main class="flex-1">
+            @RenderBody()
+        </main>
+
+        <footer class="mt-10 pt-4 text-center text-xs text-neutral-500">
+            لعبة استنتاج اجتماعي لمجموعة واحدة، على جهاز واحد
+        </footer>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,60 @@
+@page "{id:guid}"
+@using WordImposter.Web.Data.Entities
+@model WordImposter.Web.Pages.Game.ResultModel
+@{
+    ViewData["Title"] = "النتيجة";
+    var crewWon = Model.Session.WinnerSide == WinnerSide.Crew;
+
+    string ReasonText(WinReason? reason) => reason switch
+    {
+        WinReason.CrewByElimination => "الفريق نجح في كشف كل الدخلاء عبر التصويت",
+        WinReason.ImposterAttrition => "عدد الدخلاء الباقين تعادل مع الفريق، فحسم الدخلاء الفوز",
+        WinReason.ImposterSelfRevealCorrect => "الدخيل كشف نفسه وخمّن الكلمة السرية بشكل صحيح",
+        WinReason.ImposterFinalGuessCorrect => "الدخيل انكشف بالتصويت، لكنه خمّن الكلمة السرية بشكل صحيح",
+        WinReason.ImposterFinalGuessWrongAttrition => "الدخيل أخطأ التخمين، لكن الدخلاء الباقين تعادلوا مع الفريق فحسموا الفوز",
+        _ => "",
+    };
+}
+
+<div class="space-y-6 text-center">
+    <div class="rounded-2xl border p-8 @(crewWon ? "border-emerald-900 bg-emerald-950/40" : "border-red-900 bg-red-950/40")">
+        <h1 class="text-3xl font-black @(crewWon ? "text-emerald-400" : "text-red-400")">
+            @(crewWon ? "فاز الفريق!" : "فاز الدخلاء!")
+        </h1>
+        <p class="mt-2 text-sm text-neutral-300">@ReasonText(Model.Session.WinReason)</p>
+
+        <div class="mt-4 rounded-xl bg-black/30 p-4">
+            <p class="text-xs text-neutral-500">الكلمة السرية كانت</p>
+            <p class="text-2xl font-bold">@Model.Session.WordPair!.SecretWord</p>
+        </div>
+    </div>
+
+    <div class="space-y-2 text-right">
+        <h2 class="text-sm font-semibold text-neutral-400">اللاعبون</h2>
+        @foreach (var player in Model.Session.Players.OrderBy(p => p.TurnOrder))
+        {
+            <div class="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3">
+                <span class="flex items-center gap-2">
+                    @player.Name
+                    @if (player.IsEliminated)
+                    {
+                        <span class="text-xs text-neutral-600">(أُقصي)</span>
+                    }
+                </span>
+                @if (player.IsImposter)
+                {
+                    <span class="rounded-full bg-red-900/60 px-3 py-1 text-xs font-bold text-red-300">دخيل</span>
+                }
+                else
+                {
+                    <span class="rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-300">فريق</span>
+                }
+            </div>
+        }
+    </div>
+
+    <a asp-page="/Game/Setup"
+       class="block w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
+        لعبة جديدة
+    </a>
+</div>

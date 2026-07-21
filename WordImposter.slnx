@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WordImposter.Web/WordImposter.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WordImposter.Tests/WordImposter.Tests.csproj" />
+  </Folder>
+</Solution>

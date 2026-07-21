@@ -1,0 +1,87 @@
+@page
+@model WordImposter.Web.Pages.Game.SetupModel
+@{
+    ViewData["Title"] = "لعبة جديدة";
+}
+
+<div x-data='setupForm(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PlayerNames)), @Model.ImposterCount)' class="space-y-6">
+    <h1 class="text-xl font-bold">لعبة جديدة</h1>
+
+    @if (!ModelState.IsValid)
+    {
+        <div class="rounded-xl border border-red-900 bg-red-950/50 p-3 text-sm text-red-300">
+            @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form method="post" class="space-y-6">
+        <section class="space-y-2">
+            <h2 class="text-sm font-semibold text-neutral-400">اللاعبون</h2>
+
+            <template x-for="(name, index) in players" :key="index">
+                <div class="flex items-center gap-2">
+                    <input :name="'PlayerNames[' + index + ']'" x-model="players[index]" type="text"
+                           :placeholder="'اللاعب ' + (index + 1)"
+                           class="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-right placeholder:text-neutral-600 focus:border-neutral-500 focus:outline-none" />
+                    <button type="button" @@click="removePlayer(index)" x-show="players.length > 4"
+                            class="shrink-0 rounded-xl border border-neutral-800 px-3 py-3 text-neutral-500">✕</button>
+                </div>
+            </template>
+
+            <button type="button" @@click="addPlayer()" x-show="players.length < 16"
+                    class="w-full rounded-xl border border-dashed border-neutral-700 py-3 text-sm text-neutral-400">
+                + إضافة لاعب
+            </button>
+        </section>
+
+        <section class="space-y-2">
+            <h2 class="text-sm font-semibold text-neutral-400">عدد الدخلاء</h2>
+            <div class="flex items-center gap-3">
+                <button type="button" @@click="imposterCount = Math.max(1, imposterCount - 1)"
+                        class="h-11 w-11 rounded-xl border border-neutral-800 text-lg">−</button>
+                <input name="ImposterCount" type="number" x-model.number="imposterCount" readonly
+                       class="w-16 rounded-xl border border-neutral-800 bg-neutral-900 py-3 text-center" />
+                <button type="button" @@click="imposterCount = Math.min(maxImposters, imposterCount + 1)"
+                        class="h-11 w-11 rounded-xl border border-neutral-800 text-lg">+</button>
+                <span class="text-xs text-neutral-500">الحد الأقصى: <span x-text="maxImposters"></span></span>
+            </div>
+        </section>
+
+        <section class="space-y-2">
+            <h2 class="text-sm font-semibold text-neutral-400">الفئة</h2>
+            <select name="CategoryId" asp-items="Model.Categories"
+                    class="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3">
+                <option value="">عشوائي</option>
+            </select>
+        </section>
+
+        <label class="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3">
+            <span class="text-sm">تلميح للدخيل في الجولة الأولى</span>
+            <input type="checkbox" name="HintEnabled" value="true" class="h-5 w-5" />
+        </label>
+
+        <button type="submit"
+                class="w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
+            بدء اللعبة
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function setupForm(initialPlayers, initialImposters) {
+            return {
+                players: initialPlayers && initialPlayers.length >= 4 ? initialPlayers : ['', '', '', ''],
+                imposterCount: initialImposters || 1,
+                get maxImposters() {
+                    return Math.max(1, Math.floor((this.players.length - 1) / 2));
+                },
+                addPlayer() { this.players.push(''); },
+                removePlayer(i) { if (this.players.length > 4) this.players.splice(i, 1); },
+            };
+        }
+    </script>
+}

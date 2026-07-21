@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Tajawal", sans-serif;
+  --color-imposter: #d63447;
+  --color-crew: #1f8a70;
+}
+
+html {
+  font-family: var(--font-sans);
+}
