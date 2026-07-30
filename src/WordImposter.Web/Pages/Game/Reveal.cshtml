@@ -6,7 +6,7 @@
 }
 
 <div class="space-y-6 text-center">
-    <p class="text-sm text-neutral-500">لاعب @(revealedCount + 1) من @Model.Session.Players.Count</p>
+    <p class="text-sm text-[var(--color-ink-muted)]">لاعب @(revealedCount + 1) من @Model.Session.Players.Count</p>
 
     @if (Model.CurrentPlayer is null)
     {
@@ -14,14 +14,14 @@
     }
     else if (!Model.Revealed)
     {
-        <div class="space-y-6 rounded-2xl border border-neutral-800 bg-neutral-900 p-8">
-            <p class="text-xs text-amber-400">تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
-            <h2 class="text-2xl font-extrabold">مرر الجهاز إلى</h2>
-            <p class="text-3xl font-black">@Model.CurrentPlayer.Name</p>
+        <div class="card-glow space-y-6 p-8">
+            <p class="text-xs text-amber-300">⚠️ تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
+            <h2 class="font-display text-2xl font-extrabold">🤫 مرر الجهاز إلى</h2>
+            <p class="font-display text-3xl font-black text-[var(--color-gold-light)]">@Model.CurrentPlayer.Name</p>
 
             <form method="post" asp-page-handler="Reveal" asp-route-id="@Model.Session.Id">
-                <button type="submit" class="w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
-                    اضغط للكشف عن دورك
+                <button type="submit" class="btn-game">
+                    👁️ اضغط للكشف عن دورك
                 </button>
             </form>
         </div>
@@ -31,30 +31,30 @@
         var player = Model.CurrentPlayer;
         var wordPair = Model.Session.WordPair!;
 
-        <div class="space-y-6 rounded-2xl border p-8 @(player.IsImposter ? "border-red-900 bg-red-950/40" : "border-emerald-900 bg-emerald-950/40")">
+        <div class="animate-pop-in card-glow space-y-6 p-8 @(player.IsImposter ? "card-glow-imposter" : "card-glow-crew")">
             @if (player.IsImposter)
             {
-                <h2 class="text-3xl font-black text-red-400">أنت الدخيل!</h2>
-                <p class="text-neutral-300">أنت لا تعرف الكلمة السرية. حاول الاندماج مع البقية دون أن يكتشفوك.</p>
+                <h2 class="font-display text-3xl font-black text-red-300">🕵️ أنت الدخيل!</h2>
+                <p class="text-[var(--color-ink-muted)]">أنت لا تعرف الكلمة السرية. حاول الاندماج مع البقية دون أن يكتشفوك.</p>
 
                 @if (Model.Session.HintEnabled && !string.IsNullOrWhiteSpace(wordPair.HintWord))
                 {
                     <div class="rounded-xl bg-black/30 p-4">
-                        <p class="text-xs text-neutral-500">تلميحك للجولة الأولى</p>
+                        <p class="text-xs text-[var(--color-ink-muted)]">تلميحك للجولة الأولى</p>
                         <p class="text-xl font-bold">@wordPair.HintWord</p>
                     </div>
                 }
             }
             else
             {
-                <h2 class="text-lg text-neutral-400">الكلمة السرية</h2>
-                <p class="text-3xl font-black text-emerald-400">@wordPair.SecretWord</p>
-                <p class="text-sm text-neutral-400">تحدث عنها بتلميحات دون أن تفضح الدخيل.</p>
+                <h2 class="text-lg text-[var(--color-ink-muted)]">🎭 الكلمة السرية</h2>
+                <p class="font-display text-3xl font-black text-emerald-300">@wordPair.SecretWord</p>
+                <p class="text-sm text-[var(--color-ink-muted)]">تحدث عنها بتلميحات دون أن تفضح الدخيل.</p>
             }
 
             <form method="post" asp-page-handler="Advance" asp-route-id="@Model.Session.Id">
-                <button type="submit" class="w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
-                    أخفِ ومرر للاعب التالي
+                <button type="submit" class="btn-game">
+                    ➡️ أخفِ ومرر للاعب التالي
                 </button>
             </form>
         </div>
