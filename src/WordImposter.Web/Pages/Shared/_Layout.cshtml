@@ -6,22 +6,27 @@
     <title>@ViewData["Title"] - الدخيل</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+<body class="relative min-h-screen antialiased">
+    <div class="bg-blobs" aria-hidden="true"><span></span><span></span></div>
+
     <div class="mx-auto flex min-h-screen max-w-md flex-col px-4 py-6">
         <header class="mb-6 flex items-center justify-between">
-            <a class="text-2xl font-extrabold tracking-tight" asp-area="" asp-page="/Index">الدخيل</a>
+            <a class="font-display flex items-center gap-2 text-2xl font-extrabold tracking-tight" asp-area="" asp-page="/Index">
+                <span aria-hidden="true">🎭</span>
+                <span class="bg-gradient-to-l from-[var(--color-gold-light)] to-[var(--color-violet)] bg-clip-text text-transparent">الدخيل</span>
+            </a>
         </header>
 
         <main class="flex-1">
             @RenderBody()
         </main>
 
-        <footer class="mt-10 pt-4 text-center text-xs text-neutral-500">
-            لعبة استنتاج اجتماعي لمجموعة واحدة، على جهاز واحد
+        <footer class="mt-10 pt-4 text-center text-xs text-[var(--color-ink-muted)]">
+            <span class="rounded-full border border-[var(--color-violet-border)]/50 px-3 py-1">لعبة استنتاج اجتماعي لمجموعة واحدة، على جهاز واحد</span>
         </footer>
     </div>
 

@@ -17,44 +17,44 @@
 }
 
 <div class="space-y-6 text-center">
-    <div class="rounded-2xl border p-8 @(crewWon ? "border-emerald-900 bg-emerald-950/40" : "border-red-900 bg-red-950/40")">
-        <h1 class="text-3xl font-black @(crewWon ? "text-emerald-400" : "text-red-400")">
+    <div class="animate-pop-in card-glow p-8 @(crewWon ? "card-glow-crew" : "card-glow-imposter")">
+        <p class="text-5xl" aria-hidden="true">@(crewWon ? "🏆" : "👑")</p>
+        <h1 class="font-display mt-2 text-3xl font-black @(crewWon ? "text-emerald-300" : "text-red-300")">
             @(crewWon ? "فاز الفريق!" : "فاز الدخلاء!")
         </h1>
-        <p class="mt-2 text-sm text-neutral-300">@ReasonText(Model.Session.WinReason)</p>
+        <p class="mt-2 text-sm text-[var(--color-ink-muted)]">@ReasonText(Model.Session.WinReason)</p>
 
         <div class="mt-4 rounded-xl bg-black/30 p-4">
-            <p class="text-xs text-neutral-500">الكلمة السرية كانت</p>
+            <p class="text-xs text-[var(--color-ink-muted)]">الكلمة السرية كانت</p>
             <p class="text-2xl font-bold">@Model.Session.WordPair!.SecretWord</p>
         </div>
     </div>
 
     <div class="space-y-2 text-right">
-        <h2 class="text-sm font-semibold text-neutral-400">اللاعبون</h2>
+        <h2 class="text-sm font-semibold text-[var(--color-ink-muted)]">👥 اللاعبون</h2>
         @foreach (var player in Model.Session.Players.OrderBy(p => p.TurnOrder))
         {
-            <div class="flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3">
+            <div class="card-glow flex items-center justify-between px-4 py-3">
                 <span class="flex items-center gap-2">
                     @player.Name
                     @if (player.IsEliminated)
                     {
-                        <span class="text-xs text-neutral-600">(أُقصي)</span>
+                        <span class="text-xs text-[var(--color-ink-muted)]">(أُقصي)</span>
                     }
                 </span>
                 @if (player.IsImposter)
                 {
-                    <span class="rounded-full bg-red-900/60 px-3 py-1 text-xs font-bold text-red-300">دخيل</span>
+                    <span class="rounded-full bg-red-900/60 px-3 py-1 text-xs font-bold text-red-300">🕵️ دخيل</span>
                 }
                 else
                 {
-                    <span class="rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-300">فريق</span>
+                    <span class="rounded-full bg-emerald-900/60 px-3 py-1 text-xs font-bold text-emerald-300">🎭 فريق</span>
                 }
             </div>
         }
     </div>
 
-    <a asp-page="/Game/Setup"
-       class="block w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
-        لعبة جديدة
+    <a asp-page="/Game/Setup" class="btn-game">
+        🔁 لعبة جديدة
     </a>
 </div>

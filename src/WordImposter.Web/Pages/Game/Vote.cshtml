@@ -6,12 +6,12 @@
 }
 
 <div class="space-y-6 text-center">
-    <p class="text-sm text-neutral-500">صوّت @Model.VotedCount من @totalActive</p>
-    <h1 class="text-xl font-bold">من هو الدخيل برأيك؟</h1>
+    <p class="text-sm text-[var(--color-ink-muted)]">صوّت @Model.VotedCount من @totalActive</p>
+    <h1 class="font-display text-2xl font-extrabold text-[var(--color-gold-light)]">🗳️ من هو الدخيل برأيك؟</h1>
 
     @if (Model.Error is not null)
     {
-        <div class="rounded-xl border border-red-900 bg-red-950/50 p-3 text-sm text-red-300">@Model.Error</div>
+        <div class="card-glow card-glow-imposter p-3 text-sm text-red-200">@Model.Error</div>
     }
 
     @if (Model.CurrentVoter is null)
@@ -20,10 +20,10 @@
     }
     else
     {
-        <div class="space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
-            <p class="text-xs text-amber-400">تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
-            <p class="text-sm text-neutral-400">دور التصويت</p>
-            <p class="text-2xl font-black">@Model.CurrentVoter.Name</p>
+        <div class="card-glow space-y-4 p-6">
+            <p class="text-xs text-amber-300">⚠️ تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
+            <p class="text-sm text-[var(--color-ink-muted)]">دور التصويت</p>
+            <p class="font-display text-2xl font-black text-[var(--color-gold-light)]">@Model.CurrentVoter.Name</p>
 
             <div class="space-y-2 pt-2">
                 @foreach (var candidate in Model.Candidates)
@@ -31,7 +31,8 @@
                     <form method="post" asp-route-id="@Model.Session.Id">
                         <input type="hidden" name="voterId" value="@Model.CurrentVoter.Id" />
                         <input type="hidden" name="votedForId" value="@candidate.Id" />
-                        <button type="submit" class="w-full rounded-xl border border-neutral-800 bg-black/30 px-4 py-3 active:scale-[0.98]">
+                        <button type="submit"
+                                class="w-full rounded-2xl border-2 border-[var(--color-violet-border)] bg-black/20 px-4 py-3 transition active:scale-95 active:border-[var(--color-gold)]">
                             @candidate.Name
                         </button>
                     </form>
