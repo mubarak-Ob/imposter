@@ -5,16 +5,16 @@
 }
 
 <div class="space-y-6 text-center">
-    <p class="text-xs text-amber-400">تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
-    <h1 class="text-xl font-bold">فرصتك الأخيرة يا @Model.Guesser.Name</h1>
-    <p class="text-sm text-neutral-400">خمّن الكلمة السرية بدقة لتفوز رغم انكشافك.</p>
+    <p class="text-xs text-amber-300">⚠️ تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
+    <h1 class="font-display text-2xl font-extrabold text-red-300">🔥 فرصتك الأخيرة يا @Model.Guesser.Name</h1>
+    <p class="text-sm text-[var(--color-ink-muted)]">خمّن الكلمة السرية بدقة لتفوز رغم انكشافك.</p>
 
     <form method="post" asp-route-id="@Model.Session.Id" class="space-y-4">
         <input name="guess" type="text" autofocus
-               class="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-4 text-center text-xl focus:border-neutral-500 focus:outline-none"
+               class="input-tension w-full rounded-2xl border-2 border-[var(--color-gold)] bg-black/20 px-4 py-4 text-center text-xl focus:border-[var(--color-gold-light)] focus:outline-none"
                placeholder="اكتب تخمينك هنا" />
-        <button type="submit" class="w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 active:scale-[0.98]">
-            تأكيد التخمين
+        <button type="submit" class="btn-game btn-game-imposter">
+            🕵️ تأكيد التخمين
         </button>
     </form>
 </div>
