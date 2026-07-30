@@ -16,6 +16,7 @@
 
   --color-imposter: #ef4444;
   --color-imposter-dark: #7f1d1d;
+  --color-imposter-btn: #b91c1c;
   --color-crew: #10b981;
   --color-crew-dark: #064e3b;
 
@@ -93,7 +94,7 @@ body {
 
 .btn-game-imposter {
   color: #fff;
-  background: var(--color-imposter);
+  background: var(--color-imposter-btn);
   border-bottom-color: var(--color-imposter-dark);
 }
 
