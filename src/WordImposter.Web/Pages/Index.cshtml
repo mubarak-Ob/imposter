@@ -4,23 +4,31 @@
     ViewData["Title"] = "الرئيسية";
 }
 
-<div class="flex flex-col items-center gap-8 pt-10 text-center">
-    <div class="space-y-3">
-        <h1 class="text-4xl font-extrabold">مين الدخيل؟</h1>
-        <p class="text-neutral-400">
+<div class="flex flex-col items-center gap-8 pt-6 text-center">
+    <div class="animate-stagger-fade space-y-3">
+        <h1 class="font-display text-4xl font-extrabold text-[var(--color-gold-light)] drop-shadow-[0_0_18px_rgba(245,185,66,0.35)]">مين الدخيل؟ 🎭</h1>
+        <p class="text-[var(--color-ink-muted)]">
             الجميع يعرف الكلمة السرية، إلا "الدخيل". تحدثوا بتلميحات، اكتشفوا من بينكم لا يعرف الكلمة،
             وحاول الدخيل الاندماج... أو خمّن الكلمة وافز فورًا.
         </p>
     </div>
 
-    <a asp-page="/Game/Setup"
-       class="w-full rounded-2xl bg-white px-6 py-4 text-lg font-bold text-neutral-950 shadow-lg shadow-white/10 transition active:scale-[0.98]">
-        ابدأ لعبة جديدة
+    <a asp-page="/Game/Setup" class="btn-game animate-stagger-fade" style="animation-delay: 0.1s">
+        🕹️ ابدأ لعبة جديدة
     </a>
 
-    <ul class="w-full space-y-2 text-right text-sm text-neutral-400">
-        <li class="rounded-xl border border-neutral-800 bg-neutral-900 p-3">مررّوا جهازًا واحدًا بينكم — لا حاجة لإنترنت أو أجهزة متعددة</li>
-        <li class="rounded-xl border border-neutral-800 bg-neutral-900 p-3">٤ لاعبين على الأقل، وعدد دخلاء تختارونه بأنفسكم</li>
-        <li class="rounded-xl border border-neutral-800 bg-neutral-900 p-3">الدخيل يقدر يكشف نفسه في أي وقت ويخمّن الكلمة للفوز الفوري</li>
+    <ul class="w-full space-y-2 text-right text-sm">
+        <li class="card-glow animate-stagger-fade flex items-center gap-3 p-3" style="animation-delay: 0.2s">
+            <span class="text-xl" aria-hidden="true">📱</span>
+            <span>مررّوا جهازًا واحدًا بينكم — لا حاجة لإنترنت أو أجهزة متعددة</span>
+        </li>
+        <li class="card-glow animate-stagger-fade flex items-center gap-3 p-3" style="animation-delay: 0.3s">
+            <span class="text-xl" aria-hidden="true">👥</span>
+            <span>٤ لاعبين على الأقل، وعدد دخلاء تختارونه بأنفسكم</span>
+        </li>
+        <li class="card-glow animate-stagger-fade flex items-center gap-3 p-3" style="animation-delay: 0.4s">
+            <span class="text-xl" aria-hidden="true">🕵️</span>
+            <span>الدخيل يقدر يكشف نفسه في أي وقت ويخمّن الكلمة للفوز الفوري</span>
+        </li>
     </ul>
 </div>

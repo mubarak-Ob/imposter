@@ -5,12 +5,12 @@
 }
 
 <div class="space-y-6 text-center">
-    <h1 class="text-xl font-bold">من أنت؟</h1>
-    <p class="text-sm text-neutral-400">اختر اسمك فقط إن كنت الدخيل وتريد الكشف عن نفسك وتخمين الكلمة.</p>
+    <h1 class="font-display text-2xl font-extrabold text-[var(--color-gold-light)]">من أنت؟ 🎭</h1>
+    <p class="text-sm text-[var(--color-ink-muted)]">اختر اسمك فقط إن كنت الدخيل وتريد الكشف عن نفسك وتخمين الكلمة.</p>
 
     @if (Model.ShowNotImposterMessage)
     {
-        <div class="rounded-xl border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-300">
+        <div class="card-glow p-3 text-sm text-amber-200">
             أنت لست الدخيل! عد إلى النقاش.
         </div>
     }
@@ -20,14 +20,14 @@
         {
             <form method="post" asp-route-id="@Model.Session.Id">
                 <input type="hidden" name="playerId" value="@player.Id" />
-                <button type="submit" class="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-right active:scale-[0.98]">
+                <button type="submit" class="card-glow w-full px-4 py-3 text-right active:scale-[0.98]">
                     @player.Name
                 </button>
             </form>
         }
     </div>
 
-    <a asp-page="/Game/Discussion" asp-route-id="@Model.Session.Id" class="block text-sm text-neutral-500">
-        رجوع للنقاش
+    <a asp-page="/Game/Discussion" asp-route-id="@Model.Session.Id" class="block text-sm text-[var(--color-ink-muted)]">
+        ← رجوع للنقاش
     </a>
 </div>
