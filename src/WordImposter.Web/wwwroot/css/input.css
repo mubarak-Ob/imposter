@@ -26,12 +26,15 @@
 
 html {
   font-family: var(--font-sans);
-}
-
-body {
+  color-scheme: dark;
   background:
     radial-gradient(circle at 20% -10%, color-mix(in srgb, var(--color-violet) 25%, transparent), transparent 60%),
     linear-gradient(160deg, var(--color-bg-start), var(--color-bg-end));
+  background-attachment: fixed;
+}
+
+body {
+  background: inherit;
   background-attachment: fixed;
   color: var(--color-ink);
 }
