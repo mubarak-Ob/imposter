@@ -9,6 +9,7 @@ public class FinalGuessModel(GameSessionService gameSessionService) : PageModel
 {
     public GameSession Session { get; private set; } = default!;
     public GameSessionPlayer Guesser { get; private set; } = default!;
+    public IReadOnlyList<string> Options { get; private set; } = [];
 
     public async Task<IActionResult> OnGetAsync(Guid id, CancellationToken ct)
     {
@@ -25,6 +26,7 @@ public class FinalGuessModel(GameSessionService gameSessionService) : PageModel
 
         Session = session;
         Guesser = session.Players.First(p => p.Id == playerId);
+        Options = await gameSessionService.GetGuessOptionsAsync(id, ct);
         return Page();
     }
 

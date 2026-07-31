@@ -174,4 +174,62 @@ public class GameEngineTests
 
         Assert.True(GameEngine.HaveAllActivePlayersVoted(active, votes));
     }
+
+    [Fact]
+    public void BuildGuessOptions_always_includes_the_correct_word()
+    {
+        var pool = new[] { "فيل", "قطة", "حصان", "دجاجة", "سمكة", "جمل", "ذئب" };
+        var rng = new Random(1);
+
+        var options = GameEngine.BuildGuessOptions("أسد", pool, optionCount: 6, rng);
+
+        Assert.Contains("أسد", options);
+    }
+
+    [Fact]
+    public void BuildGuessOptions_returns_requested_count_when_pool_is_large_enough()
+    {
+        var pool = new[] { "فيل", "قطة", "حصان", "دجاجة", "سمكة", "جمل", "ذئب" };
+        var rng = new Random(1);
+
+        var options = GameEngine.BuildGuessOptions("أسد", pool, optionCount: 6, rng);
+
+        Assert.Equal(6, options.Count);
+    }
+
+    [Fact]
+    public void BuildGuessOptions_has_no_duplicate_options()
+    {
+        var pool = new[] { "فيل", "قطة", "حصان", "دجاجة", "سمكة", "جمل", "ذئب" };
+        var rng = new Random(7);
+
+        var options = GameEngine.BuildGuessOptions("أسد", pool, optionCount: 6, rng);
+
+        Assert.Equal(options.Count, options.Distinct().Count());
+    }
+
+    [Fact]
+    public void BuildGuessOptions_shrinks_to_pool_size_plus_one_when_pool_is_smaller_than_requested()
+    {
+        var pool = new[] { "فيل", "قطة" };
+        var rng = new Random(1);
+
+        var options = GameEngine.BuildGuessOptions("أسد", pool, optionCount: 6, rng);
+
+        Assert.Equal(3, options.Count); // correct word + only 2 available distractors
+        Assert.Contains("أسد", options);
+        Assert.Contains("فيل", options);
+        Assert.Contains("قطة", options);
+    }
+
+    [Fact]
+    public void BuildGuessOptions_is_deterministic_for_a_given_seed()
+    {
+        var pool = new[] { "فيل", "قطة", "حصان", "دجاجة", "سمكة", "جمل", "ذئب" };
+
+        var first = GameEngine.BuildGuessOptions("أسد", pool, optionCount: 6, new Random(99));
+        var second = GameEngine.BuildGuessOptions("أسد", pool, optionCount: 6, new Random(99));
+
+        Assert.Equal(first, second);
+    }
 }

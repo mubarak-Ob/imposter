@@ -277,6 +277,34 @@ public class GameSessionService(WordImposterDbContext db)
         return false;
     }
 
+    /// <summary>
+    /// Builds the option list for the pending final guess: the real secret word plus
+    /// distractors from the same category, topped up from other categories if that
+    /// category doesn't have enough words on its own.
+    /// </summary>
+    public async Task<IReadOnlyList<string>> GetGuessOptionsAsync(Guid sessionId, CancellationToken ct)
+    {
+        var session = await RequireAsync(sessionId, ct);
+        var wordPair = session.WordPair!;
+        var secretWord = wordPair.SecretWord;
+
+        var pool = await db.WordPairs
+            .Where(w => w.CategoryId == wordPair.CategoryId && w.SecretWord != secretWord)
+            .Select(w => w.SecretWord)
+            .ToListAsync(ct);
+
+        if (pool.Count < GameRules.GuessOptionCount - 1)
+        {
+            var extra = await db.WordPairs
+                .Where(w => w.CategoryId != wordPair.CategoryId && w.SecretWord != secretWord)
+                .Select(w => w.SecretWord)
+                .ToListAsync(ct);
+            pool = pool.Concat(extra).Distinct().ToList();
+        }
+
+        return GameEngine.BuildGuessOptions(secretWord, pool, GameRules.GuessOptionCount, Random.Shared);
+    }
+
     private static void CompleteGame(GameSession session, WinnerSide winner, WinReason reason)
     {
         session.Phase = GamePhase.Completed;
