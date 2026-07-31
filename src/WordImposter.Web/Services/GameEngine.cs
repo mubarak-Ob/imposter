@@ -6,6 +6,7 @@ namespace WordImposter.Web.Services;
 public static class GameRules
 {
     public const int MinPlayers = 4;
+    public const int GuessOptionCount = 6;
 
     public static int MaxImposters(int playerCount) => (playerCount - 1) / 2;
 
@@ -36,6 +37,34 @@ public sealed record VoteOutcome(VoteOutcomeKind Kind, int? EliminatedPlayerId);
 /// </summary>
 public static class GameEngine
 {
+    /// <summary>
+    /// Builds the shuffled option list for the multiple-choice final guess: the correct
+    /// word plus up to (optionCount - 1) distractors drawn from distractorPool. If the
+    /// pool has fewer than that many entries, the result shrinks accordingly rather than
+    /// erroring — callers top up the pool from other categories before calling this if
+    /// they want a guaranteed full count.
+    /// </summary>
+    public static IReadOnlyList<string> BuildGuessOptions(
+        string correctWord, IReadOnlyList<string> distractorPool, int optionCount, Random rng)
+    {
+        var distractorCount = Math.Min(optionCount - 1, distractorPool.Count);
+        var distractors = distractorPool
+            .OrderBy(_ => rng.Next())
+            .Take(distractorCount)
+            .ToList();
+
+        var options = new List<string> { correctWord };
+        options.AddRange(distractors);
+
+        for (var i = options.Count - 1; i > 0; i--)
+        {
+            var j = rng.Next(i + 1);
+            (options[i], options[j]) = (options[j], options[i]);
+        }
+
+        return options;
+    }
+
     public static List<GameSessionPlayer> AssignRoles(IReadOnlyList<string> playerNames, int imposterCount, Random rng)
     {
         var imposterIndices = Enumerable.Range(0, playerNames.Count)
