@@ -7,14 +7,18 @@
 <div class="space-y-6 text-center">
     <p class="text-xs text-amber-300">⚠️ تأكد أن بقية اللاعبين لا يشاهدون الشاشة الآن</p>
     <h1 class="font-display text-2xl font-extrabold text-red-300">🔥 فرصتك الأخيرة يا @Model.Guesser.Name</h1>
-    <p class="text-sm text-[var(--color-ink-muted)]">خمّن الكلمة السرية بدقة لتفوز رغم انكشافك.</p>
+    <p class="text-sm text-[var(--color-ink-muted)]">اختر الكلمة السرية الصحيحة من بين الخيارات لتفوز رغم انكشافك.</p>
 
-    <form method="post" asp-route-id="@Model.Session.Id" class="space-y-4">
-        <input name="guess" type="text" autofocus
-               class="input-tension w-full rounded-2xl border-2 border-[var(--color-gold)] bg-black/20 px-4 py-4 text-center text-xl focus:border-[var(--color-gold-light)] focus:outline-none"
-               placeholder="اكتب تخمينك هنا" />
-        <button type="submit" class="btn-game btn-game-imposter">
-            🕵️ تأكيد التخمين
-        </button>
-    </form>
+    <div class="space-y-2">
+        @foreach (var option in Model.Options)
+        {
+            <form method="post" asp-route-id="@Model.Session.Id">
+                <input type="hidden" name="guess" value="@option" />
+                <button type="submit"
+                        class="w-full rounded-2xl border-2 border-[var(--color-violet-border)] bg-black/20 px-4 py-3 text-lg transition active:scale-95 active:border-[var(--color-gold)]">
+                    @option
+                </button>
+            </form>
+        }
+    </div>
 </div>
