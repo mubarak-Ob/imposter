@@ -14,6 +14,33 @@
         WinReason.ImposterFinalGuessWrongAttrition => "الدخيل أخطأ التخمين، لكن الدخلاء الباقين تعادلوا مع الفريق فحسموا الفوز",
         _ => "",
     };
+
+    string[] crewLostCaptions =
+    [
+        "يا جماعة! الدخيل لعب فيكم زي الكرة 😂⚽",
+        "طلعتوا أسهل من حل الواجب بالإجازة 😅",
+        "الدخيل خرج من بينكم مثل السمنة من العجين 🧈",
+        "شكلكم ما تصلحون للتحقيقات 🕵️‍♂️💀",
+        "لو كان فيه جائزة \"أسوأ محقق\" فزتوا فيها 🏆😂",
+        "الدخيل ضحك عليكم وطلع يشرب قهوته 😎☕",
+        "يبدو إنكم كنتوا مشغولين بالجوال 📱😂",
+        "خيبة سنة! الدخيل داخل عليكم زي زوره 🎭",
+    ];
+
+    string[] imposterLostCaptions =
+    [
+        "يا خيبة! انكشفت أسرع من كذبة إبريل 😂",
+        "حاولت تتذاكى بس طلعت أضعف حلقة 🔗😅",
+        "طلعت أوضح من الشمس يا بطل 🌞😂",
+        "خمّنت غلط زي واحد يجاوب بدون ما يذاكر 📝😭",
+        "الفريق كشفك أسرع مما تتوقع 😂",
+        "قالوا لك تتقن التمثيل بس طلعت فاشل 🎭💀",
+        "روح تتعلم شوي تمثيل من المسلسلات 📺😂",
+        "خسرت يا نجم! بس لا تحزن، كلها جولة 😂🌟",
+    ];
+
+    var captionPool = crewWon ? imposterLostCaptions : crewLostCaptions;
+    var caption = captionPool[Random.Shared.Next(captionPool.Length)];
 }
 
 <div class="space-y-6 text-center">
@@ -23,6 +50,7 @@
             @(crewWon ? "فاز الفريق!" : "فاز الدخلاء!")
         </h1>
         <p class="mt-2 text-sm text-[var(--color-ink-muted)]">@ReasonText(Model.Session.WinReason)</p>
+        <p class="mt-3 text-base font-bold">@caption</p>
 
         <div class="mt-4 rounded-xl bg-black/30 p-4">
             <p class="text-xs text-[var(--color-ink-muted)]">الكلمة السرية كانت</p>
